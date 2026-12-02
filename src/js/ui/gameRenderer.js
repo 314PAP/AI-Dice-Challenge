@@ -134,7 +134,7 @@ export class GameRenderer {
             let cardContent = `
                 <div class="card-body text-center p-1">
                     <div class="mb-1 d-flex justify-content-center">
-                        <img src="public/ai-icons/${player.avatar}" alt="${player.name}" 
+                        <img src="./ai-icons/${player.avatar}" alt="${player.name}" 
                              class="player-avatar rounded-circle ${isCurrentPlayer ? 'player-avatar-active' : ''} img-fluid">
                     </div>
                     <div class="text-neon-${player.color} small fw-bold mb-1 text-truncate">${player.name}</div>

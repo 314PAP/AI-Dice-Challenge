@@ -142,8 +142,26 @@ div.dice.dice-saved {
   padding: 0.5rem 0;
 }
 
+/* Sjednocení výšky a zarovnání karet hráčů */
+.player-card,
+[class*="col-"] > .card {
+  height: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+}
+
 /* Responzivita na šířku telefonu (landscape) */
 @media (max-height: 540px) and (orientation: landscape) {
+  .player-card .card-body,
+  [class*="col-"] > .card .card-body {
+    padding: 0.3rem !important;
+  }
+  .player-avatar,
+  .player-card img {
+    width: 28px !important;
+    height: 28px !important;
+  }
   div.dice,
   div.dice:hover,
   div.dice.selected,
