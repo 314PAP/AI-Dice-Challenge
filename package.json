@@ -1,0 +1,71 @@
+{
+  "name": "aidice",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "AI Kostková Výzva - Interaktivní hra s AI osobnostmi",
+  "keywords": [
+    "dice game",
+    "AI",
+    "vite",
+    "javascript"
+  ],
+  "scripts": {
+    "dev": "vite --host",
+    "build": "vite build",
+    "preview": "vite preview",
+    "serve": "vite preview --port 3000",
+    "format": "prettier --write src/**/*.{js,css,html}",
+    "lint": "eslint \"src/**/*.js\" --max-warnings=1000",
+    "lint:fix": "eslint \"src/**/*.js\" --fix --max-warnings=1000",
+    "setup": "./skripty/setup-project.sh",
+    "check": "./skripty/validace/verify-copilot-system.sh",
+    "validate": "./skripty/validace/smart-css-validation.sh",
+    "validate-full": "./skripty/validace/css-validation.sh",
+    "test": "./skripty/testy/master-test-runner.sh",
+    "test:quick": "./skripty/hlavni-test.sh --quick",
+    "test:full": "./skripty/hlavni-test.sh --full",
+    "test:ui": "node ./skripty/testy/test-ui-simplified.js",
+    "test:all": "npm run test:quick && npm run test:ui",
+    "commit": "./skripty/automatizace/smart-commit.sh",
+    "watch": "./skripty/automatizace/auto-watcher.sh",
+    "monitor": "./skripty/monitoring/auto-super-monitor.sh",
+    "clean": "vite build && prettier --write dist/**/*.{js,css,html}",
+    "start": "python3 -m http.server 8000"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.30.0",
+    "autoprefixer": "^10.4.21",
+    "concurrently": "^9.2.0",
+    "cssnano": "^7.0.7",
+    "eslint": "^9.30.1",
+    "husky": "^9.1.7",
+    "lint-staged": "^16.1.2",
+    "postcss": "^8.5.6",
+    "postcss-import": "^16.1.1",
+    "postcss-nested": "^7.0.2",
+    "prettier": "^3.6.2",
+    "vite": "^7.0.0"
+  },
+  "lint-staged": {
+    "*.{js,jsx,ts,tsx}": [
+      "eslint --fix --max-warnings=1000 || true",
+      "prettier --write --loglevel warn || true"
+    ],
+    "*.{css,scss}": [
+      "prettier --write --loglevel warn || true"
+    ]
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "npm": ">=10.0.0"
+  },
+  "dependencies": {
+    "animate.css": "^4.1.1",
+    "csshake": "^1.7.0",
+    "hover.css": "^2.3.2",
+    "howler": "^2.2.4",
+    "magic.css": "^1.4.8",
+    "three": "^0.187.0"
+  }
+}

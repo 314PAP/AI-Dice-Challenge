@@ -1,0 +1,55 @@
+/* ===================================================================
+   AI DICE CHALLENGE - COLORS UTILITIES
+   Základní barevné utility třídy
+   ================================================================= */
+
+/* ===== ZÁKLADNÍ GLOBÁLNÍ STYLY ===== */
+html, body {
+  background-color: var(--neon-black);
+  font-family: 'Orbitron', 'SF Pro Display', system-ui, sans-serif;
+}
+
+/* ===== NAŠE UTILITY TŘÍDY ===== */
+
+/* Text barvy */
+.text-neon-green { color: var(--neon-green) !important; text-shadow: var(--neon-text-shadow); }
+.text-neon-blue { color: var(--neon-blue) !important; text-shadow: var(--neon-text-shadow); }
+.text-neon-purple { color: var(--neon-purple) !important; text-shadow: var(--neon-text-shadow); }
+.text-neon-orange { color: var(--neon-orange) !important; text-shadow: var(--neon-text-shadow); }
+.text-neon-red { color: var(--neon-red) !important; text-shadow: var(--neon-text-shadow); }
+.text-neon-yellow { color: var(--neon-yellow) !important; text-shadow: var(--neon-text-shadow); }
+
+/* Border barvy s neonovým efektem */
+.border-neon-green { 
+  border-color: var(--neon-green) !important; 
+  box-shadow: 0 0 0.5rem var(--neon-green);
+}
+.border-neon-blue { 
+  border-color: var(--neon-blue) !important; 
+  box-shadow: 0 0 0.5rem var(--neon-blue);
+}
+.border-neon-purple { 
+  border-color: var(--neon-purple) !important; 
+  box-shadow: 0 0 0.5rem var(--neon-purple);
+}
+.border-neon-orange { 
+  border-color: var(--neon-orange) !important; 
+  box-shadow: 0 0 0.5rem var(--neon-orange);
+}
+.border-neon-red { 
+  border-color: var(--neon-red) !important; 
+  box-shadow: 0 0 0.5rem var(--neon-red);
+}
+.border-neon-yellow { 
+  border-color: var(--neon-yellow) !important; 
+  box-shadow: 0 0 0.5rem var(--neon-yellow);
+}
+
+/* Background barvy */
+.bg-neon-black { background-color: var(--neon-black) !important; }
+.bg-neon-green { background-color: var(--neon-green) !important; }
+.bg-neon-blue { background-color: var(--neon-blue) !important; }
+.bg-neon-purple { background-color: var(--neon-purple) !important; }
+.bg-neon-orange { background-color: var(--neon-orange) !important; }
+.bg-neon-red { background-color: var(--neon-red) !important; }
+.bg-neon-yellow { background-color: var(--neon-yellow) !important; }

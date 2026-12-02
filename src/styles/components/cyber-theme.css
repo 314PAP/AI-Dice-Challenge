@@ -1,0 +1,333 @@
+/* ===================================================================
+   AI DICE CHALLENGE - CYBER-CASINO / NEON-GLASS THEME & 3D DICE
+   Moderní design bez bílé a šedé barvy
+   ================================================================= */
+
+/* Prostorové pozadí s jemnou kyber-mřížkou */
+body {
+  background-image:
+    radial-gradient(circle at 15% 20%, rgba(0, 240, 255, 0.08) 0%, transparent 45%),
+    radial-gradient(circle at 85% 80%, rgba(255, 0, 255, 0.08) 0%, transparent 45%),
+    linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+}
+
+/* Tabulární číslice pro skóre */
+.score-value,
+#target-score-display,
+.player-score {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Klikací neonové pilulky místo <select> */
+.cyber-pill-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  justify-content: center;
+}
+
+.cyber-pill {
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  background: rgba(7, 13, 38, 0.85);
+  color: #a5f3fc;
+  border: 1px solid rgba(0, 240, 255, 0.3);
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cyber-pill:hover:not(:disabled) {
+  transform: translateY(-2px);
+  border-color: #00f0ff;
+  box-shadow: 0 0 12px rgba(0, 240, 255, 0.4);
+}
+
+.cyber-pill.active {
+  background: linear-gradient(135deg, rgba(0, 240, 255, 0.22), rgba(57, 255, 20, 0.18));
+  border-color: #39ff14;
+  color: #39ff14;
+  box-shadow: 0 0 14px rgba(57, 255, 20, 0.45);
+}
+
+.cyber-pill:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  border-color: rgba(76, 95, 213, 0.35);
+  color: #6366f1;
+}
+
+/* Moderní chat bubliny */
+#chat-messages > div {
+  background: rgba(8, 15, 42, 0.72);
+  border-left: 3px solid rgba(0, 240, 255, 0.55);
+  border-radius: 0.5rem;
+  padding: 0.4rem 0.6rem;
+  margin-bottom: 0.4rem !important;
+  box-shadow: 0 2px 8px rgba(3, 6, 20, 0.5);
+}
+
+/* Vylepšené 3D neonové kostky (div.dice má vyšší specificitu než dice.css, takže stín zůstane jen na .dice-3d-face) */
+div.dice,
+div.dice:hover,
+div.dice.selected,
+div.dice.dice-selected,
+div.dice.dice-scoring,
+div.dice.dice-new,
+div.dice.dice-farkle {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  filter: none !important;
+  border-radius: 0 !important;
+  width: 72px !important;
+  height: 72px !important;
+  margin: 0 0.45rem !important;
+  perspective: 700px !important;
+  overflow: visible !important;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+div.dice:hover {
+  transform: translateY(-6px) scale(1.08) !important;
+  box-shadow: none !important;
+  filter: drop-shadow(0 0 12px rgba(0, 240, 255, 0.55)) !important;
+}
+
+.dice.selected .dice-3d-face,
+.dice.dice-selected .dice-3d-face {
+  border-color: #39ff14 !important;
+  background: linear-gradient(145deg, rgba(12, 52, 38, 0.96), rgba(4, 18, 22, 0.98)) !important;
+  box-shadow: 0 0 18px rgba(57, 255, 20, 0.7), inset 0 0 14px rgba(57, 255, 20, 0.35) !important;
+}
+
+/* Odložené kostky - jasně odlišené purpurovou barvou a menším měřítkem, bez čtvercového stínu */
+.saved-dice div.dice,
+div.dice.saved,
+div.dice.dice-saved {
+  transform: scale(0.88) !important;
+  opacity: 0.92;
+  box-shadow: none !important;
+  background: transparent !important;
+  border: none !important;
+}
+
+.saved-dice .dice-3d-face,
+.dice.saved .dice-3d-face,
+.dice.dice-saved .dice-3d-face {
+  border-color: #ff00ff !important;
+  background: linear-gradient(145deg, rgba(42, 10, 62, 0.96), rgba(14, 4, 28, 0.98)) !important;
+  box-shadow: 0 0 14px rgba(255, 0, 255, 0.55), inset 0 0 10px rgba(255, 0, 255, 0.25) !important;
+}
+
+/* Moderní hloubka pro hlavní panely a karty hráčů */
+.card,
+.border-neon-green {
+  background: rgba(7, 12, 34, 0.78) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 1.1rem !important;
+}
+
+/* Čistý prostor pro 3D kostky bez rušivého rámečku */
+#dice-container,
+.dice-container {
+  perspective: 900px;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0.5rem 0;
+}
+
+/* Responzivita na šířku telefonu (landscape) */
+@media (max-height: 540px) and (orientation: landscape) {
+  div.dice,
+  div.dice:hover,
+  div.dice.selected,
+  div.dice.dice-selected {
+    width: 52px !important;
+    height: 52px !important;
+    margin: 0 0.25rem !important;
+  }
+  .dice-3d-canvas {
+    width: 56px !important;
+    height: 56px !important;
+  }
+  #dice-container,
+  .dice-container {
+    padding: 0.45rem 0.5rem;
+  }
+  .scoring-cheatsheet {
+    font-size: 0.65rem;
+    padding: 0.2rem 0.35rem;
+  }
+}
+
+/* Zrušení staré ploché animace na .dice, animuje se jen .dice-3d-cube */
+.dice.dice-new,
+.dice.rolling,
+.dice-rolling .dice {
+  animation: none !important;
+}
+
+.dice.dice-new:nth-child(2), .dice.rolling:nth-child(2), .dice-rolling .dice:nth-child(2) { animation-delay: 0.04s !important; }
+.dice.dice-new:nth-child(3), .dice.rolling:nth-child(3), .dice-rolling .dice:nth-child(3) { animation-delay: 0.08s !important; }
+.dice.dice-new:nth-child(4), .dice.rolling:nth-child(4), .dice-rolling .dice:nth-child(4) { animation-delay: 0.12s !important; }
+.dice.dice-new:nth-child(5), .dice.rolling:nth-child(5), .dice-rolling .dice:nth-child(5) { animation-delay: 0.16s !important; }
+.dice.dice-new:nth-child(6), .dice.rolling:nth-child(6), .dice-rolling .dice:nth-child(6) { animation-delay: 0.20s !important; }
+
+@keyframes dice3DTumble {
+  0% {
+    transform: translateY(-18px) rotateX(0deg) rotateY(0deg) rotateZ(0deg) scale(0.85);
+    box-shadow: 0 18px 30px rgba(0, 240, 255, 0.45);
+  }
+  45% {
+    transform: translateY(6px) rotateX(220deg) rotateY(320deg) rotateZ(45deg) scale(1.15);
+    box-shadow: 0 0 28px rgba(255, 0, 255, 0.65);
+  }
+  75% {
+    transform: translateY(-4px) rotateX(340deg) rotateY(350deg) rotateZ(-8deg) scale(1.04);
+  }
+  100% {
+    transform: translateY(0) rotateX(360deg) rotateY(360deg) rotateZ(0deg) scale(1);
+  }
+}
+
+/* Neonový progress bar k cílovému skóre */
+.player-progress-track {
+  width: 100%;
+  height: 4px;
+  background: rgba(5, 9, 26, 0.9);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-top: 0.25rem;
+  border: 1px solid rgba(0, 240, 255, 0.2);
+}
+
+.player-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #00f0ff, #39ff14);
+  box-shadow: 0 0 8px rgba(57, 255, 20, 0.7);
+  transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Holografický Hot Dice puls */
+.hot-dice-aura {
+  animation: holoPulse 1.4s ease-in-out infinite alternate;
+}
+
+@keyframes holoPulse {
+  0% { box-shadow: 0 0 18px rgba(0, 240, 255, 0.45), inset 0 0 12px rgba(255, 0, 255, 0.2); }
+  100% { box-shadow: 0 0 32px rgba(255, 0, 255, 0.65), inset 0 0 20px rgba(57, 255, 20, 0.3); }
+}
+
+/* Vlastní neonové scrollbary (žádná bílá/šedá) */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #040714;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #00f0ff, #194dd1);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #39ff14;
+}
+
+/* Vlastní neonové tooltips (žádné bílé/šedé OS nápovědy) */
+[data-tooltip] {
+  position: relative;
+}
+
+[data-tooltip]:hover::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.35rem 0.65rem;
+  border-radius: 0.5rem;
+  background: rgba(6, 11, 32, 0.96);
+  color: #a5f3fc;
+  border: 1px solid #00f0ff;
+  box-shadow: 0 0 14px rgba(0, 240, 255, 0.45);
+  font-size: 0.72rem;
+  font-weight: 500;
+  white-space: nowrap;
+  z-index: 9999;
+  pointer-events: none;
+}
+
+/* Bootstrap tooltips bez bílé/šedé */
+/* Skutečná 3D krychle kostky */
+.dice {
+  perspective: 600px !important;
+  overflow: visible !important;
+}
+
+.dice-3d-cube {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dice-3d-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  background: linear-gradient(145deg, rgba(16, 28, 68, 0.96), rgba(5, 9, 26, 0.98));
+  border: 2.5px solid #00f0ff;
+  border-radius: 0;
+  box-shadow: inset 0 0 12px rgba(0, 240, 255, 0.35), 0 0 8px rgba(0, 240, 255, 0.35);
+  backface-visibility: hidden;
+}
+
+.dice-3d-face-1 { transform: rotateY(0deg) translateZ(28px); }
+.dice-3d-face-2 { transform: rotateY(90deg) translateZ(28px); }
+.dice-3d-face-3 { transform: rotateX(90deg) translateZ(28px); }
+.dice-3d-face-4 { transform: rotateX(-90deg) translateZ(28px); }
+.dice-3d-face-5 { transform: rotateY(-90deg) translateZ(28px); }
+.dice-3d-face-6 { transform: rotateY(180deg) translateZ(28px); }
+
+.dice-3d-cube.face-1 { transform: rotateX(-12deg) rotateY(14deg); }
+.dice-3d-cube.face-2 { transform: rotateX(-12deg) rotateY(-76deg); }
+.dice-3d-cube.face-3 { transform: rotateX(-12deg) rotateY(14deg) rotateX(-90deg); }
+.dice-3d-cube.face-4 { transform: rotateX(-12deg) rotateY(14deg) rotateX(90deg); }
+.dice-3d-cube.face-5 { transform: rotateX(-12deg) rotateY(104deg); }
+.dice-3d-cube.face-6 { transform: rotateX(-12deg) rotateY(194deg); }
+
+.dice-3d-cube.dice-3d-spinning {
+  animation: diceCubeSpin 0.55s linear infinite;
+}
+
+@keyframes diceCubeSpin {
+  0% { transform: rotateX(0deg) rotateY(0deg) scale(0.75); }
+  50% { transform: rotateX(210deg) rotateY(260deg) scale(1.12); }
+  100% { transform: rotateX(360deg) rotateY(360deg) scale(1); }
+}
+
+.tooltip-inner {
+  background-color: #060b20 !important;
+  color: #a5f3fc !important;
+  border: 1px solid #00f0ff !important;
+  box-shadow: 0 0 12px rgba(0, 240, 255, 0.4) !important;
+}
+
+.bs-tooltip-top .tooltip-arrow::before {
+  border-top-color: #00f0ff !important;
+}

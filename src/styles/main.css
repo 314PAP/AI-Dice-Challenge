@@ -1,0 +1,223 @@
+@import "./components/juice.css";
+@import "./components/cyber-theme.css";
+/* ===================================================================
+   AI DICE CHALLENGE - MAIN.CSS
+   KOMPLETNÍ DOKUMENTACE MODULÁRNÍ ARCHITEKTURY
+   
+   Datum: 15. července 2025
+   Status: MODULARIZOVANÁ STRUKTURA - ROZDĚLENO Z colors-bootstrap-simple.css
+   ================================================================= */
+
+/* ===== @IMPORT DIREKTIVY - MUSÍ BÝT NA ZAČÁTKU ===== */
+
+/* 🏗️ ZÁKLADNÍ STAVEBNÍ KAMENY */
+@import './base/variables.css';    /* CSS proměnné a globální nastavení */
+@import './base/typography.css';   /* Fonty, RFS, responzivní typografie */
+@import './base/layout.css';       /* Výšky, spacing, základní layout */
+
+/* 🎨 UI KOMPONENTY */
+@import './components/dice.css';     /* Kostky, kontejnery, dice dots */
+@import './components/buttons.css';  /* Tlačítka a hover efekty */
+@import './components/cards.css';    /* Karty a panely */
+@import './components/chat.css';     /* Chat UI a scrollbary */
+@import './components/spinners.css'; /* Loading animace */
+@import './components/forms.css';    /* Formulářové prvky */
+@import './components/players.css';  /* Animace hráčů */
+@import './components/avatars.css';  /* Avatar animace */
+@import './components/farkle.css';   /* FARKLE overlay efekty */
+@import './components/tables.css';   /* Neonové tabulky */
+
+
+/* 🔧 UTILITY TŘÍDY */
+@import './utilities/colors.css';           /* Barvy a neon efekty */
+@import './utilities/animations.css';       /* UI animace s Animate.css */
+@import './utilities/responsive.css';       /* Společné responzivní utility třídy */
+@import './utilities/helpers.css';          /* Z-index, utility třídy */
+@import './utilities/bootstrap-overrides.css'; /* Bootstrap overrides */
+
+/* 🎨 TÉMATA */
+@import './themes/neon.css';         /* Neonový motiv */
+
+/* ===== 8BIT RETRO LOADING SPINNER ===== */
+/* Pixel art loading pro 8bit hru */
+
+.triple-neon-spinner {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    width: 200px;
+    height: 60px;
+    margin: 0 auto;
+}
+
+.triple-neon-spinner div {
+    width: 28px;
+    height: 28px;
+    border-radius: 4px;
+    animation: pixel-bounce 1.4s infinite ease-in-out;
+}
+
+.triple-neon-spinner div:nth-child(1) {
+    background-color: var(--neon-blue);
+    box-shadow: 0 0 25px var(--neon-blue), inset 0 0 10px rgba(25, 77, 209, 0.8);
+    animation-delay: -0.32s;
+}
+
+.triple-neon-spinner div:nth-child(2) {
+    background-color: var(--neon-orange);
+    box-shadow: 0 0 25px var(--neon-orange), inset 0 0 10px rgba(255, 136, 0, 0.8);
+    animation-delay: -0.16s;
+}
+
+.triple-neon-spinner div:nth-child(3) {
+    background-color: var(--neon-green);
+    box-shadow: 0 0 25px var(--neon-green), inset 0 0 10px rgba(57, 255, 20, 0.8);
+    animation-delay: 0s;
+}
+
+@keyframes pixel-bounce {
+    0%, 80%, 100% {
+        transform: scale(0.8) translateY(0);
+        opacity: 0.7;
+    }
+    40% {
+        transform: scale(1.3) translateY(-12px);
+        opacity: 1;
+        box-shadow: 0 0 35px currentColor, inset 0 0 15px rgba(0, 240, 255, 0.3);
+    }
+}
+
+/* ===== 8BIT NEONOVÝ TEXT STYLING ===== */
+.loading-text {
+    font-family: 'Courier New', monospace !important;
+    font-weight: bold !important;
+    font-size: 1.8rem !important;
+    text-transform: uppercase !important;
+    letter-spacing: 3px !important;
+}
+
+/* Hlavní nadpis s barevnými slovy */
+.title-word-ai {
+    color: var(--neon-blue) !important;
+    text-shadow: 
+        0 0 15px var(--neon-blue),
+        0 0 30px var(--neon-blue),
+        0 0 45px var(--neon-blue),
+        0 0 60px var(--neon-blue) !important;
+    animation: neon-glow-in 1.5s ease-in-out 0.2s both !important;
+}
+
+.title-word-kostkova {
+    color: var(--neon-orange) !important;
+    text-shadow: 
+        0 0 15px var(--neon-orange),
+        0 0 30px var(--neon-orange),
+        0 0 45px var(--neon-orange),
+        0 0 60px var(--neon-orange) !important;
+    animation: neon-glow-in 1.5s ease-in-out 0.8s both !important;
+}
+
+.title-word-vyzva {
+    color: var(--neon-green) !important;
+    text-shadow: 
+        0 0 15px var(--neon-green),
+        0 0 30px var(--neon-green),
+        0 0 45px var(--neon-green),
+        0 0 60px var(--neon-green) !important;
+    animation: neon-glow-in 1.5s ease-in-out 1.4s both !important;
+}
+
+/* Animace postupného rozsvícení */
+@keyframes neon-glow-in {
+    0% {
+        opacity: 0;
+        text-shadow: none;
+        transform: scale(0.9);
+    }
+    30% {
+        opacity: 0.3;
+        text-shadow: 
+            0 0 5px currentColor,
+            0 0 10px currentColor;
+        transform: scale(1.02);
+    }
+    70% {
+        opacity: 0.8;
+        text-shadow: 
+            0 0 20px currentColor,
+            0 0 40px currentColor,
+            0 0 60px currentColor;
+        transform: scale(1.08);
+    }
+    100% {
+        opacity: 1;
+        text-shadow: 
+            0 0 15px currentColor,
+            0 0 30px currentColor,
+            0 0 45px currentColor,
+            0 0 60px currentColor;
+        transform: scale(1);
+    }
+}
+
+/* Rotační animace */
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Rotační animace */
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Loading spinner velikost - zachováváme pro kompatibilitu */
+.loading-spinner {
+    width: 4rem !important;
+    height: 4rem !important;
+    border-width: 0.3rem !important;
+}
+
+/* Debug text velikost */
+.debug-text {
+    font-size: 0.8rem !important;
+}
+
+/* Z-index utility */
+.z-index-top { 
+    z-index: var(--z-top) !important; 
+}
+
+.min-h-0 { 
+    min-height: 0 !important; 
+}
+
+/* ===== KONEC LOADING SCREEN KOMPONENTY ===== */
+
+/* ===== POTVRZOVACÍ DIALOG ANIMACE ===== */
+@keyframes fadeOut {
+    from {
+        opacity: 1;
+        transform: scale(1);
+    }
+    to {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+}
+
+/* Backdrop blur efekt */
+.backdrop-blur {
+    -webkit-backdrop-filter: blur(5px);
+    backdrop-filter: blur(5px);
+}
+
+/* App container initial state */
+.app-hidden {
+    visibility: hidden !important;
+}
+
+/* ===== KONEC POTVRZOVACÍ DIALOG ANIMACE ===== */
+
